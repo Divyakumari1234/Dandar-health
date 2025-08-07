@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redcliffe Labs - Laboratory Report System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- QRCode.js for QR code generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container">
+            <form id="reportForm">
+                <div class="form-section">
+                    <h2>LABORATORY REPORT</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName">Patient Name</label>
+                            <input type="text" id="patientName" name="patientName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAge">Age</label>
+                            <input type="number" id="patientAge" name="patientAge" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientGender">Gender</label>
+                            <select id="patientGender" name="patientGender" required>
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorName">Doctor Name</label>
+                            <input type="text" id="doctorName" name="doctorName" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="referredBy">Referred By</label>
+                            <input type="text" id="referredBy" name="referredBy" value="Dr. Self..">
+                        </div>
+                        <div class="form-group">
+                            <label for="sampleType">Sample Type</label>
+                            <input type="text" id="sampleType" name="sampleType" value="Whole blood EDTA">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sampleCollectedDate">Sample Collected Date & Time</label>
+                            <input type="datetime-local" id="sampleCollectedDate" name="sampleCollectedDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportDate">Report Date & Time</label>
+                            <input type="datetime-local" id="reportDate" name="reportDate" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reportStatus">Report Status</label>
+                            <select id="reportStatus" name="reportStatus" required>
+                                <option value="">Select</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Pending">Pending</option>
+                                <option value="In Progress">In Progress</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="doctorQualification">Qualification</label>
+                            <input type="text" id="doctorQualification" name="doctorQualification">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <h2>Test Results</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hemoglobin">Hemoglobin (g/dL)</label>
+                            <input type="number" step="0.1" id="hemoglobin" name="hemoglobin">
+                        </div>
+                        <div class="form-group">
+                            <label for="rbcCount">RBC Count (millions/μL)</label>
+                            <input type="number" step="0.1" id="rbcCount" name="rbcCount">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pcv">PCV (%)</label>
+                            <input type="number" step="0.1" id="pcv" name="pcv">
+                        </div>
+                        <div class="form-group">
+                            <label for="mcv">MCV (fL)</label>
+                            <input type="number" step="0.1" id="mcv" name="mcv">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mch">MCH (pg)</label>
+                            <input type="number" step="0.1" id="mch" name="mch">
+                        </div>
+                        <div class="form-group">
+                            <label for="mchc">MCHC (g/dL)</label>
+                            <input type="number" step="0.1" id="mchc" name="mchc">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rdw">RDW (%)</label>
+                            <input type="number" step="0.1" id="rdw" name="rdw">
+                        </div>
+                        <div class="form-group">
+                            <label for="rdwSd">RDW-SD (fL)</label>
+                            <input type="number" step="0.1" id="rdwSd" name="rdwSd">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="tlc">TLC (thousands/μL)</label>
+                            <input type="number" step="0.1" id="tlc" name="tlc">
+                        </div>
+                        <div class="form-group">
+                            <label for="neutrophils">Neutrophils (%)</label>
+                            <input type="number" step="0.1" id="neutrophils" name="neutrophils">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lymphocytes">Lymphocytes (%)</label>
+                            <input type="number" step="0.1" id="lymphocytes" name="lymphocytes">
+                        </div>
+                        <div class="form-group">
+                            <label for="monocytes">Monocytes (%)</label>
+                            <input type="number" step="0.1" id="monocytes" name="monocytes">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eosinophils">Eosinophils (%)</label>
+                            <input type="number" step="0.1" id="eosinophils" name="eosinophils">
+                        </div>
+                        <div class="form-group">
+                            <label for="basophils">Basophils (%)</label>
+                            <input type="number" step="0.1" id="basophils" name="basophils">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="absNeutrophils">Absolute Neutrophils (thousands/μL)</label>
+                            <input type="number" step="0.01" id="absNeutrophils" name="absNeutrophils">
+                        </div>
+                        <div class="form-group">
+                            <label for="absLymphocytes">Absolute Lymphocytes (thousands/μL)</label>
+                            <input type="number" step="0.01" id="absLymphocytes" name="absLymphocytes">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="absMonocytes">Absolute Monocytes (thousands/μL)</label>
+                            <input type="number" step="0.01" id="absMonocytes" name="absMonocytes">
+                        </div>
+                        <div class="form-group">
+                            <label for="absEosinophils">Absolute Eosinophils (thousands/μL)</label>
+                            <input type="number" step="0.01" id="absEosinophils" name="absEosinophils">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="absBasophils">Absolute Basophils (thousands/μL)</label>
+                            <input type="number" step="0.01" id="absBasophils" name="absBasophils">
+                        </div>
+                        <div class="form-group">
+                            <label for="plateletCount">Platelet Count (thousands/μL)</label>
+                            <input type="number" step="0.1" id="plateletCount" name="plateletCount">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mpv">MPV (fL)</label>
+                            <input type="number" step="0.1" id="mpv" name="mpv">
+                        </div>
+                        <div class="form-group">
+                            <label for="pct">PCT (%)</label>
+                            <input type="number" step="0.01" id="pct" name="pct">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Test Results -->
+                <div class="form-section">
+                    <h2>Additional Test Results</h2>
+                    <div class="form-row">
+                       <div class="form-group">
+                            <label for="plcr">P-LCR(%)</label>
+                            <input type="number" step="0.01" id="plcr" name="plcr">
+                        </div>
+                        <div class="form-group">
+                            <label for="plcc">P-LCC</label>
+                            <input type="number" step="0.1" id="plcc" name="plcc">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mentzer">Mentzer Index(%)  </label>
+                            <input type="number" step="0.1" id="mentzer" name="mentzer">
+                            
+                        </div>
+                        <div class="form-group">
+                            
+                        </div>
+                    </div>
+                   
+                </div>
+                
+                
+                <div class="form-actions">
+                    <button type="button" id="generateReport" class="btn btn-primary">Generate Report</button>
+                    <button type="button" id="printSimple" class="btn btn-secondary" style="display: none;">Print Simple</button>
+                    <button type="reset" class="btn btn-reset">Reset Form</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Report Display Area -->
+        <div id="reportContainer" class="report-container" style="display: none;">
+            <div id="laboratoryReport" class="laboratory-report">
+                <!-- Report content will be generated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script_fixed_FINAL.js"></script>
+</body>
+</html>
